@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio Cultural — Lia Noa</title>
+  <meta name="description" content="Portfólio cultural e autoral de Lia Noa: atuação como agente cultural, projeto Autores em Movimento, participações literárias, vídeos e imprensa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F7F3EC;
+      --bg-beige: #EFE8DC;
+      --surface: #FFFFFF;
+      --coffee: #3E2F26;
+      --coffee-soft: #6B5648;
+      --slate-blue: #465868;
+      --gold: #B6924E;
+      --border: #E2D8C8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--coffee);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      line-height: 1.18;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    nav.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 243, 236, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--coffee);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--coffee-soft);
+    }
+
+    .nav-links a.ativo {
+      color: var(--coffee);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 2px;
+    }
+
+    header.hero {
+      padding: 36px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--slate-blue);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 7vw, 3.1rem);
+      margin-bottom: 8px;
+    }
+
+    .subtitulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--coffee-soft);
+      margin-bottom: 18px;
+    }
+
+    .ficha-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px;
+      font-size: 0.91rem;
+      margin-bottom: 18px;
+    }
+
+    .ficha-box p + p { margin-top: 6px; }
+
+    .atalhos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--bg-beige);
+      color: var(--coffee);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    section {
+      padding: 38px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-rotulo {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .sec-titulo {
+      font-size: clamp(1.65rem, 5vw, 2.15rem);
+      margin-bottom: 6px;
+    }
+
+    .sec-sub {
+      font-size: 0.93rem;
+      color: var(--coffee-soft);
+      margin-bottom: 20px;
+    }
+
+    .foto-destaque {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-beige);
+      margin-bottom: 20px;
+    }
+
+    .foto-destaque img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .foto-legenda {
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      color: var(--coffee-soft);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .card p, .card li {
+      font-size: 0.92rem;
+      color: var(--coffee-soft);
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 8px;
+    }
+
+    .card li + li { margin-top: 4px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .item-linha {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .item-linha .periodo {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-blue);
+      margin-bottom: 2px;
+    }
+
+    .item-linha h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--coffee);
+      margin-bottom: 4px;
+    }
+
+    .item-linha p {
+      font-size: 0.89rem;
+      color: var(--coffee-soft);
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--slate-blue);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn-primario { background: var(--coffee); color: #FAF7F2; }
+    .btn-secundario { background: var(--bg-beige); color: var(--coffee); border: 1px solid var(--border); }
+    .btn-whatsapp { background: #2B5B45; color: #FFFFFF; }
+
+    .links-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      text-decoration: none;
+      color: var(--coffee);
+      font-size: 0.91rem;
+      font-weight: 600;
+    }
+
+    .link-item span.veiculo {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-blue);
+      white-space: nowrap;
+    }
+
+    footer {
+      padding: 30px 0 42px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--coffee-soft);
+    }
+
+    @media (min-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar" aria-label="Navegação principal">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">Lia Noa</a>
+      <div class="nav-links">
+        <a href="index.html">Início</a>
+        <a href="portfolio.html" class="ativo">Portfólio Cultural</a>
+        <a href="https://me-perdi-nos-personagens.github.io/" target="_blank" rel="noopener">Livro</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="tag">Portfólio Cultural · Agente Cultural, Escritora e Palestrante</span>
+      <h1>Lia Noa</h1>
+      <p class="subtitulo">Produção e articulação literária, literatura autoral e formação de leitores — Movimento "Humanidade Além do Comportamento".</p>
+
+      <div class="ficha-box">
+        <p><strong>Nome civil:</strong> Mirian Batista de Jesus · Itabuna – BA</p>
+        <p><strong>Registros Oficiais:</strong> CADCULTI / FICC nº 17941755-21 (Ativa/Regular) · PNAB Bahia</p>
+        <p><strong>Coletivos:</strong> Clube do Poeta Sul da Bahia (Diretora Social 2026–2028) · AJEB-BA (BA-099) · Vila dos Autores (SP, @viladosautores)</p>
+        <p><strong>Formação:</strong> Instituto Cultural Vale (Formação de Agentes Culturais, 05/12/2026) · FUNCEB Ciclo IV — Qualificação em Artes e Literatura (Ilhéus, nov–dez/2026)</p>
+      </div>
+
+      <div class="atalhos">
+        <a href="#agente-cultural" class="pill">Agente Cultural</a>
+        <a href="#autora" class="pill">Participações como Autora</a>
+        <a href="#videos" class="pill">Vídeos & Declamação</a>
+        <a href="#imprensa" class="pill">Imprensa & Links</a>
+        <a href="#contato" class="pill">Contato</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="agente-cultural">
+      <div class="container">
+        <div class="sec-rotulo">Frente 01</div>
+        <h2 class="sec-titulo">Atuação como Agente Cultural</h2>
+        <p class="sec-sub">Abertura de espaços coletivos, curadoria de estandes e conexão entre autores independentes e profissionais do livro.</p>
+
+        <div class="foto-destaque">
+          <img src="1000351422.jpg" alt="Lia Noa organizando livros de autores em estante de feira literária" />
+          <div class="foto-legenda">Circulação compartilhada de livros e organização de estande coletivo em feira literária.</div>
+        </div>
+
+        <div class="card">
+          <h3>Circulação Compartilhada & Coletivos</h3>
+          <p>Integrante do <strong>Clube do Poeta Sul da Bahia</strong> e do coletivo paulista <strong>Vila dos Autores</strong> ("Uma vila do tamanho do Brasil"), Lia Noa negocia estandes coletivos e coordena áreas literárias levando obras de diferentes autores e gêneros (poesia, terror, investigação criminal, ficção e literatura contemporânea) para divulgação e venda em feiras e eventos.</p>
+        </div>
+
+        <div class="card">
+          <h3>Projeto Autores em Movimento</h3>
+          <p>Rede colaborativa idealizada por Lia Noa para fortalecer autores independentes e profissionais da cadeia do livro:</p>
+          <ul>
+            <li>Divulgação de vagas em feiras, saraus, lançamentos coletivos e editais.</li>
+            <li>Articulação de estandes compartilhados para reduzir custos e ampliar alcance.</li>
+            <li>Conexão entre autores, capistas, diagramadores e revisores, além de troca prática sobre publicação, precificação e vendas.</li>
+          </ul>
+        </div>
+
+        <h3 class="serif" style="font-size: 1.45rem; margin: 20px 0 12px;">Espaços Conquistados e Feiras em Organização</h3>
+        <div class="grid-2">
+          <div class="item-linha">
+            <div class="periodo">Realizada · 2026 · Itajuípe-BA</div>
+            <h4>2ª FLIJUÍPE — Feira Literária de Itajuípe</h4>
+            <p>Conquista de estande coletivo com exposição de livros de autores independentes e do Clube do Poeta Sul da Bahia.</p>
+          </div>
+          <div class="item-linha">
+            <div class="periodo">Realizada · 2026 · Ilhéus-BA</div>
+            <h4>9ª FLI Ilhéus — Festa Literária de Ilhéus</h4>
+            <p>Articulação de estande e espaço de circulação levando obras de escritores independentes e do Clube do Poeta.</p>
+          </div>
+          <div class="item-linha">
+            <div class="periodo">Realizada · Nov/2026 · Ilhéus-BA</div>
+            <h4>2ª FLICACAU — Festa Literária do Cacau</h4>
+            <p>Articulação coletiva e presença na Casa dos Autores e Autoras Baianos, fortalecendo autores regionais.</p>
+          </div>
+          <div class="item-linha">
+            <div class="periodo">Dez/2026 · Ilhéus-BA</div>
+            <h4>Ciranda Literária — Ciranda Ilhéus na Praça</h4>
+            <p>Estande conquistado para autores independentes exporem e venderem suas obras em espaço público.</p>
+          </div>
+          <div class="item-linha">
+            <div class="periodo">Feira Fixa / Recorrente</div>
+            <h4>Feira de Empreendedorismo dos VOGS</h4>
+            <p>Coordenação do Espaço Literário, abrindo vagas contínuas para escritores dentro de feira fixa de empreendedorismo.</p>
+          </div>
+          <div class="item-linha">
+            <div class="periodo">30 e 31/01/2027 · Ilhéus-BA</div>
+            <h4>5ª Ane Cakes Fair — Cultura & Empreendedorismo</h4>
+            <p>Articulação de espaço literário para inserir e dar visibilidade a escritores convidados em feira multissetorial.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="autora">
+      <div class="container">
+        <div class="sec-rotulo">Frente 02</div>
+        <h2 class="sec-titulo">Participações como Autora</h2>
+        <p class="sec-sub">Obras publicadas, circulação literária, palcos e frentes disponíveis para eventos e editais.</p>
+
+        <div class="foto-destaque">
+          <img src="1000351443.jpg" alt="Lia Noa segurando quadro com o poema A terra também escreve na 2ª FLICACAU" />
+          <div class="foto-legenda">2ª FLICACAU 2026 (Ilhéus-BA) — Apresentação do poema autoral "A terra também escreve".</div>
+        </div>
+
+        <h3 class="serif" style="font-size: 1.45rem; margin-bottom: 12px;">Obras Publicadas</h3>
+        <div class="grid-2" style="margin-bottom: 22px;">
+          <div class="card" style="margin-bottom: 0;">
+            <h3>Me Perdi nos Personagens</h3>
+            <p>Obra autoral sobre identidade, pertencimento e autenticidade — base para palestras, oficinas e rodas de conversa.</p>
+            <a href="https://me-perdi-nos-personagens.github.io/" target="_blank" rel="noopener" style="display:inline-block; margin-top:8px; font-size:0.86rem; font-weight:700; color:var(--slate-blue);">Ver página do livro →</a>
+          </div>
+          <div class="card" style="margin-bottom: 0;">
+            <h3>A Menina Que Conversava com o Silêncio</h3>
+            <p>Integrante da coleção <em>Entre Silêncios e Personagens</em>, abordando escuta sensível, infância e construção de voz própria.</p>
+          </div>
+          <div class="card" style="margin-bottom: 0;">
+            <h3>Antologia Alvorecer: Pétalas e Lâminas 2</h3>
+            <p>Participação como poeta coautora, com lançamento em sarau literário em Itabuna e declamação na UESC.</p>
+          </div>
+          <div class="card" style="margin-bottom: 0;">
+            <h3>Poema "A terra também escreve"</h3>
+            <p>Obra autoral apresentada no Sarau Literário da 2ª FLICACAU 2026, celebrando a memória e a escrita sul-baiana.</p>
+          </div>
+        </div>
+
+        <h3 class="serif" style="font-size: 1.45rem; margin-bottom: 12px;">Trajetória de Eventos e Participações</h3>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px;">
+          <div class="item-linha">
+            <div class="periodo">Abril / 2026 · Salvador-BA</div>
+            <h4>Bienal do Livro Bahia 2026</h4>
+            <p>Presença no Espaço Leia Mais com sessão de autógrafos e fala autoral no Centro de Convenções.</p>
+          </div>
+          <div class="item-linha">
+            <div class="periodo">Junho / 2026 · Itabuna-BA</div>
+            <h4>Lançamento no Centro de Cultura Adonias Filho</h4>
+            <p>Palestra autoral, apresentação das obras e autógrafos com apoio cultural da Secult-BA, FICC e AJEB-BA.</p>
+          </div>
+          <div class="item-linha">
+            <div class="periodo">Julho / 2026 · Biblioteca Municipal</div>
+            <h4>Workshop Me Perdi nos Personagens</h4>
+            <p>Oficina presencial de escrita, identidade e pertencimento aplicando a metodologia autoral OLHAR.</p>
+          </div>
+          <div class="item-linha">
+            <div class="periodo">Setembro / 2026 · Itabuna e Ilhéus-BA</div>
+            <h4>Sarau Pétalas e Lâminas 2 e Palco UESC</h4>
+            <p>Lançamento da antologia no Colégio CIEBTEC e declamação poética no palco da UESC.</p>
+          </div>
+          <div class="item-linha">
+            <div class="periodo">Outubro / 2026</div>
+            <h4>Residência Artística Valdelice & Projeto Afro Leitura</h4>
+            <p>Selecionada entre as três artistas da residência <em>Palavras em Travessia</em> (Alvorecer/ECOAR) e participação em <em>Afro Leitura — Páginas Periféricas</em>.</p>
+          </div>
+          <div class="item-linha">
+            <div class="periodo">Novembro / 2026 · Ilhéus-BA</div>
+            <h4>2ª FLICACAU 2026</h4>
+            <p>Selecionada entre os 20 autores baianos para lançamento coletivo e apresentação no Sarau Literário.</p>
+          </div>
+          <div class="item-linha">
+            <div class="periodo">2026 · Ilhéus, Camacã e Itajuípe</div>
+            <h4>9ª FLI Ilhéus (editus.uesc), FELICAM e 2ª FLIJUÍPE</h4>
+            <p>Lançamentos literários, mesas autorais e circulação regional de obras.</p>
+          </div>
+          <div class="item-linha">
+            <div class="periodo">Janeiro / 2027 · Ilhéus-BA</div>
+            <h4>5ª Edição da Ane Cakes Fair</h4>
+            <p>Convidada oficial para roda de conversa literária e exposição de livros.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Frentes Disponíveis para Contratação e Editais</h3>
+          <ul>
+            <li><strong>Workshop Me Perdi nos Personagens:</strong> oficina de escrita reflexiva e identidade (metodologia OLHAR, 2h a 3h).</li>
+            <li><strong>Palestra Infantojuvenil "Para que infância?":</strong> fala interativa com poesia slam, escuta e microfone aberto para escolas.</li>
+            <li><strong>Maratona de Escrita Independente:</strong> mentoria de 30 dias da ideia ao livro preparado para publicação.</li>
+            <li><strong>Fofoca Literária & Contação de Histórias:</strong> sessões de contos de Nasrudin adaptadas para escolas e centros de convivência 60+.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="videos">
+      <div class="container">
+        <div class="sec-rotulo">Registros em Vídeo</div>
+        <h2 class="sec-titulo">Vídeos e Amostras no YouTube</h2>
+        <p class="sec-sub">Declamação poética e entrevistas na TV — toque para assistir diretamente no YouTube.</p>
+
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="video-card">
+            <span class="sec-rotulo" style="margin-bottom: 0;">YouTube Shorts · Poesia Falada</span>
+            <h3>Declamação na 2ª FLICACAU 2026</h3>
+            <p style="font-size: 0.91rem; color: var(--coffee-soft);">Amostra ao vivo da participação poética no palco da Festa Literária da Região Cacaueira.</p>
+            <a href="https://youtube.com/shorts/3ge2UoKb2-0?feature=share" target="_blank" rel="noopener" class="btn btn-primario">Assistir declamação no YouTube</a>
+          </div>
+
+          <div class="video-card">
+            <span class="sec-rotulo" style="margin-bottom: 0;">YouTube Shorts · Entrevista na TV</span>
+            <h3>Entrevista na TV — 2ª FLICACAU 2026 (Registro 1)</h3>
+            <p style="font-size: 0.91rem; color: var(--coffee-soft);">Matéria televisiva durante a cobertura da FLICACAU 2026 em Ilhéus-BA.</p>
+            <a href="https://youtube.com/shorts/wSh1WgaOMSI?is=st-p4txmmwqOsTbb" target="_blank" rel="noopener" class="btn btn-secundario">Assistir entrevista 1 no YouTube</a>
+          </div>
+
+          <div class="video-card">
+            <span class="sec-rotulo" style="margin-bottom: 0;">YouTube Shorts · Entrevista na TV</span>
+            <h3>Entrevista na TV — 2ª FLICACAU 2026 (Registro 2)</h3>
+            <p style="font-size: 0.91rem; color: var(--coffee-soft);">Segundo registro em telejornal regional sobre a participação literária na FLICACAU 2026.</p>
+            <a href="https://youtube.com/shorts/o_hgPeFV_g0?is=Nz4-XsZ_4_oOzuGM" target="_blank" rel="noopener" class="btn btn-secundario">Assistir entrevista 2 no YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="imprensa">
+      <div class="container">
+        <div class="sec-rotulo">Comprovação & Mídia</div>
+        <h2 class="sec-titulo">Matérias, Rádio e Registros</h2>
+        <p class="sec-sub">Clipping de reportagens, portais de notícias e registros oficiais.</p>
+
+        <div class="links-lista" style="margin-bottom: 18px;">
+          <a class="link-item" href="https://pittaplay.com.br/lia-noa-transforma-silencio-e-identidade-em-literatura-sensivel-e-acolhedora/" target="_blank" rel="noopener">
+            <span>Lia Noa transforma silêncio e identidade em literatura sensível e acolhedora</span>
+            <span class="veiculo">PittaPlay →</span>
+          </a>
+          <a class="link-item" href="https://anecakefair.com.br/noticia-detalhe/?slug=lia-noa-participa-da-roda-de-conversa-da-5-edicao-da-ane-cakes-fair" target="_blank" rel="noopener">
+            <span>Lia Noa participa da roda de conversa da 5ª edição da Ane Cakes Fair</span>
+            <span class="veiculo">Ane Cakes Fair →</span>
+          </a>
+          <a class="link-item" href="https://www.aregiao.com.br/archives/2026/11/flicacau-define-livros-para-lancamento.html" target="_blank" rel="noopener">
+            <span>FliCacau define livros para lançamento</span>
+            <span class="veiculo">A Região →</span>
+          </a>
+          <a class="link-item" href="https://redesulbahia.com.br/2026/11/20/veja-os-autores-selecionados-para-lancamentos-na-flicacau/" target="_blank" rel="noopener">
+            <span>Veja os autores selecionados para lançamentos na FliCacau</span>
+            <span class="veiculo">Rede Sul Bahia →</span>
+          </a>
+          <a class="link-item" href="https://otrombone.com.br/flicacau-divulga-lista-de-autores-selecionados-para-lancamento-coletivo-em-ilheus/" target="_blank" rel="noopener">
+            <span>FliCacau divulga lista de autores selecionados para lançamento coletivo</span>
+            <span class="veiculo">O Trombone →</span>
+          </a>
+          <a class="link-item" href="https://costadocacau.blog.br/flicacau-divulga-lista-de-autores-selecionados-para-lancamento-coletivo-em-ilheus/" target="_blank" rel="noopener">
+            <span>FliCacau divulga lista de autores selecionados em Ilhéus</span>
+            <span class="veiculo">Costa do Cacau →</span>
+          </a>
+          <a class="link-item" href="https://itacarenacena.com/materias/flicacau-divulga-20-autores-baianos-para-lancamento-coletivo-em-ilheus-no-dia-26" target="_blank" rel="noopener">
+            <span>FliCacau divulga 20 autores baianos para lançamento coletivo em Ilhéus</span>
+            <span class="veiculo">Itacaré na Cena →</span>
+          </a>
+          <a class="link-item" href="https://radiowebfrequencia.com.br/noticia/148323/programa-o-completa-da-flicacau-2026" target="_blank" rel="noopener">
+            <span>Programação completa da FliCacau 2026</span>
+            <span class="veiculo">Rádio Web Frequência →</span>
+          </a>
+          <a class="link-item" href="https://flicacau.sarcacomunicacao.com.br/" target="_blank" rel="noopener">
+            <span>Site Oficial da FliCacau 2026</span>
+            <span class="veiculo">FliCacau →</span>
+          </a>
+        </div>
+
+        <div class="card">
+          <h3>Rádio, Mídia Regional e Registros no Instagram</h3>
+          <p><strong>Participações em Rádio e Lives:</strong> Entrevista ao vivo no <em>Jornal Interativa News</em> (Rádio Interativa 93.7 FM), <em>Conexão Itabuna</em>, <em>De Frente com Wendel</em> e Live <em>Entre Máscaras e Manuscritos</em>.</p>
+          <p style="margin-top: 10px;"><strong>Publicações de destaque no Instagram:</strong></p>
+          <div class="atalhos" style="margin-top: 8px;">
+            <a class="pill" href="https://www.instagram.com/p/DXHcgSpDZvL/" target="_blank" rel="noopener">Registro 1 (IG) →</a>
+            <a class="pill" href="https://www.instagram.com/p/De_5KBfx3-u/" target="_blank" rel="noopener">Registro 2 (IG) →</a>
+            <a class="pill" href="https://www.instagram.com/p/DfCZY1vRpRz/" target="_blank" rel="noopener">Registro 3 (IG) →</a>
+            <a class="pill" href="https://www.instagram.com/p/DfDldyDuTq-/" target="_blank" rel="noopener">Registro 4 (IG) →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" style="border-bottom: none;">
+      <div class="container">
+        <div class="card" style="background: var(--bg-beige); text-align: center;">
+          <h2 class="sec-titulo">Contato Institucional e Eventos</h2>
+          <p style="margin-bottom: 16px;">Para convites, editais, contratação de palestras/workshops ou participação no grupo <strong>Autores em Movimento</strong>:</p>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="https://wa.me/5573988146128" target="_blank" rel="noopener" class="btn btn-whatsapp">Falar pelo WhatsApp (73 98814-6128)</a>
+            <a href="mailto:lianoaescreve@gmail.com" class="btn btn-primario">lianoaescreve@gmail.com</a>
+            <a href="https://www.instagram.com/lianoaescreve/" target="_blank" rel="noopener" class="btn btn-secundario">Instagram @lianoaescreve</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Portfólio Cultural · Lia Noa (@lianoaescreve) · Itabuna – BA</p>
+    </div>
+  </footer>
+
+</body>
+</html>
