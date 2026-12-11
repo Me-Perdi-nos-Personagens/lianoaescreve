@@ -1,1 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lia Noa — Escritora, Palestrante e Agente Cultural</title>
+  <meta name="description" content="Site oficial de Lia Noa: livros, palestras, workshops, projeto Autores em Movimento e portfólio cultural em Itabuna e Sul da Bahia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F7F3EC;
+      --bg-beige: #EFE8DC;
+      --surface: #FFFFFF;
+      --coffee: #3E2F26;
+      --coffee-soft: #6B5648;
+      --slate-blue: #465868;
+      --gold: #B6924E;
+      --border: #E2D8C8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--coffee);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      line-height: 1.18;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    nav.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 243, 236, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--coffee);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--coffee-soft);
+    }
+
+    .nav-links a.ativo {
+      color: var(--coffee);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 2px;
+    }
+
+    header.hero {
+      padding: 36px 0 40px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--slate-blue);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 3.6rem);
+      margin-bottom: 8px;
+    }
+
+    .subtitulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.32rem;
+      color: var(--coffee-soft);
+      max-width: 540px;
+      margin: 0 auto 24px;
+    }
+
+    .foto-hero {
+      max-width: 340px;
+      margin: 0 auto 24px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 32px rgba(62, 47, 38, 0.12);
+      background: var(--bg-beige);
+    }
+
+    .foto-hero img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .bio-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 22px;
+      font-size: 0.96rem;
+    }
+
+    .bio-card p + p {
+      margin-top: 10px;
+    }
+
+    .btn-grupo {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.99); }
+    .btn-primario { background: var(--coffee); color: #FAF7F2; }
+    .btn-secundario { background: var(--bg-beige); color: var(--coffee); border: 1px solid var(--border); }
+    .btn-whatsapp { background: #2B5B45; color: #FFFFFF; }
+
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-titulo {
+      font-size: clamp(1.75rem, 5vw, 2.25rem);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .sec-sub {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--coffee-soft);
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 20px;
+      box-shadow: 0 8px 20px rgba(62, 47, 38, 0.05);
+    }
+
+    .obra-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .obra-foto {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-beige);
+    }
+
+    .obra-foto img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .citacao {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.28rem;
+      color: var(--slate-blue);
+      font-weight: 600;
+      margin: 10px 0 12px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .mini-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .mini-card p {
+      font-size: 0.91rem;
+      color: var(--coffee-soft);
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--slate-blue);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .video-tag {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .contato-box {
+      background: var(--bg-beige);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .contato-box p {
+      color: var(--coffee-soft);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    footer {
+      padding: 30px 0 42px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--coffee-soft);
+    }
+
+    footer .assinatura {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--coffee);
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .btn-grupo { flex-direction: row; }
+      .btn-grupo .btn { flex: 1; }
+      .obra-grid { grid-template-columns: 240px 1fr; }
+      .cards-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar" aria-label="Navegação principal">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">Lia Noa</a>
+      <div class="nav-links">
+        <a href="index.html" class="ativo">Início</a>
+        <a href="portfolio.html">Portfólio Cultural</a>
+        <a href="https://me-perdi-nos-personagens.github.io/" target="_blank" rel="noopener">Livro</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="tag">Escritora · Palestrante · Agente Cultural</span>
+      <h1>Lia Noa</h1>
+      <p class="subtitulo">Histórias que nos ajudam a reconhecer quem somos.</p>
+
+      <div class="foto-hero">
+        <img src="1000348199.jpg" alt="Lia Noa no palco da 2ª FLICACAU com microfone" />
+      </div>
+
+      <div class="bio-card">
+        <p>Sou <strong>Lia Noa</strong> (Mirian Batista de Jesus), escritora independente, poeta, palestrante e agente cultural em <strong>Itabuna, Bahia</strong>.</p>
+        <p>Escrevo sobre identidade, pertencimento e as versões que construímos para encontrar nosso lugar no mundo — unindo literatura autoral, mediação de leitura e o movimento <em>Humanidade Além do Comportamento</em>.</p>
+      </div>
+
+      <div class="btn-grupo">
+        <a href="portfolio.html" class="btn btn-primario">Ver Portfólio Cultural</a>
+        <a href="https://me-perdi-nos-personagens.github.io/" target="_blank" rel="noopener" class="btn btn-secundario">Conhecer o Livro</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="obra-destaque">
+      <div class="container">
+        <h2 class="sec-titulo">Obra em Destaque</h2>
+        <p class="sec-sub">Identidade, escolhas e pertencimento</p>
+
+        <div class="card">
+          <div class="obra-grid">
+            <div class="obra-foto">
+              <img src="1000351434.jpg" alt="Lia Noa segurando o livro Me Perdi nos Personagens" />
+            </div>
+            <div>
+              <h3 style="font-size: 1.7rem;">Me Perdi nos Personagens</h3>
+              <p class="citacao">"O que você aceitou só para conseguir caber?"</p>
+              <p style="font-size: 0.94rem; color: var(--coffee-soft); margin-bottom: 16px;">
+                Um relato honesto e envolvente sobre as máscaras que aprendemos a vestir ao longo da vida e a coragem de se reencontrar — base para palestras, oficinas e rodas de conversa.
+              </p>
+              <a href="https://me-perdi-nos-personagens.github.io/" target="_blank" rel="noopener" class="btn btn-primario" style="width: 100%;">
+                Conheça a obra
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="frentes">
+      <div class="container">
+        <h2 class="sec-titulo">Além das Páginas</h2>
+        <p class="sec-sub">Literatura, projetos e atuação cultural</p>
+
+        <div class="cards-grid">
+          <div class="mini-card">
+            <h3>Agenciamento Cultural</h3>
+            <p>Articulação de estandes coletivos, circulação compartilhada de livros e idealização da rede <strong>Autores em Movimento</strong>.</p>
+          </div>
+          <div class="mini-card">
+            <h3>Palestras & Workshops</h3>
+            <p>Oficina <em>Me Perdi nos Personagens</em> (metodologia OLHAR) e palestra infantojuvenil <em>"Para que infância?"</em> para escolas e eventos.</p>
+          </div>
+          <div class="mini-card">
+            <h3>Contação & Fofoca Literária</h3>
+            <p>Sessões interativas de contos adaptados para escolas, feiras literárias e centros de convivência 60+.</p>
+          </div>
+          <div class="mini-card">
+            <h3>Maratona de Escrita</h3>
+            <p>Mentoria de 30 dias para escritores independentes tirarem o livro do rascunho até a publicação.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <a href="portfolio.html" class="btn btn-secundario" style="width: 100%;">
+            Ver trajetória completa no Portfólio Cultural →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="imprensa">
+      <div class="container">
+        <h2 class="sec-titulo">Na Imprensa & Vídeos</h2>
+        <p class="sec-sub">Entrevistas, declamações e matérias publicadas</p>
+
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="video-card">
+            <span class="video-tag">YouTube Shorts · Poesia no Palco</span>
+            <h3>Declamação na 2ª FLICACAU 2026</h3>
+            <p style="font-size: 0.91rem; color: var(--coffee-soft);">Registro da apresentação poética durante a Festa Literária da Região Cacaueira, em Ilhéus-BA.</p>
+            <a href="https://youtube.com/shorts/3ge2UoKb2-0?feature=share" target="_blank" rel="noopener" class="btn btn-primario">Assistir no YouTube</a>
+          </div>
+
+          <div class="video-card">
+            <span class="video-tag">YouTube Shorts · Entrevista na TV</span>
+            <h3>Lia Noa na FLICACAU 2026 — Reportagem 1</h3>
+            <p style="font-size: 0.91rem; color: var(--coffee-soft);">Participação e fala sobre literatura independente na cobertura televisiva da feira.</p>
+            <a href="https://youtube.com/shorts/wSh1WgaOMSI?is=st-p4txmmwqOsTbb" target="_blank" rel="noopener" class="btn btn-secundario">Assistir entrevista 1</a>
+          </div>
+
+          <div class="video-card">
+            <span class="video-tag">YouTube Shorts · Entrevista na TV</span>
+            <h3>Lia Noa na FLICACAU 2026 — Reportagem 2</h3>
+            <p style="font-size: 0.91rem; color: var(--coffee-soft);">Segundo registro em TV destacando a presença de autores baianos e o lançamento coletivo.</p>
+            <a href="https://youtube.com/shorts/o_hgPeFV_g0?is=Nz4-XsZ_4_oOzuGM" target="_blank" rel="noopener" class="btn btn-secundario">Assistir entrevista 2</a>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <a href="portfolio.html#imprensa" class="btn btn-secundario" style="width: 100%;">
+            Ver todas as matérias de imprensa (PittaPlay, Ane Cakes, FLICACAU)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" style="border-bottom: none;">
+      <div class="container">
+        <div class="contato-box">
+          <h2 class="sec-titulo">Vamos construir algo juntos?</h2>
+          <p>Convites para palestras, feiras literárias, editais, estandes coletivos e parcerias culturais.</p>
+          <div class="btn-grupo">
+            <a href="https://wa.me/5573988146128" target="_blank" rel="noopener" class="btn btn-whatsapp">Falar no WhatsApp</a>
+            <a href="mailto:lianoaescreve@gmail.com" class="btn btn-primario">Enviar E-mail</a>
+            <a href="https://www.instagram.com/lianoaescreve/" target="_blank" rel="noopener" class="btn btn-secundario">Instagram @lianoaescreve</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="assinatura">"Porque algumas histórias acolhem o presente e ajudam a transformar o futuro."</p>
+      <p>Lia Noa · Escritora · Palestrante · Agente Cultural · Itabuna – BA</p>
+      <p style="margin-top: 4px;">© 2026 Lia Noa</p>
+    </div>
+  </footer>
+
+</body>
+</html>
 
