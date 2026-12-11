@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Livros — Lia Noa</title>
+  <meta name="description" content="Catálogo de livros de Lia Noa: Me Perdi nos Personagens, A Menina Que Conversava com o Silêncio, Antologia Pétalas e Lâminas 2 e novidades das 2ªs edições." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F7F3EC;
+      --bg-beige: #EFE8DC;
+      --surface: #FFFFFF;
+      --coffee: #3E2F26;
+      --coffee-soft: #6B5648;
+      --slate-blue: #465868;
+      --gold: #B6924E;
+      --border: #E2D8C8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--coffee);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      line-height: 1.18;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    nav.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 243, 236, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--coffee);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--coffee-soft);
+    }
+
+    .nav-links a.ativo {
+      color: var(--coffee);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 2px;
+    }
+
+    header.hero {
+      padding: 36px 0 32px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--slate-blue);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 7vw, 3.1rem);
+      margin-bottom: 8px;
+    }
+
+    .subtitulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--coffee-soft);
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .livro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 20px;
+      box-shadow: 0 8px 20px rgba(62, 47, 38, 0.05);
+      margin-bottom: 22px;
+    }
+
+    .livro-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .capa-wrap {
+      max-width: 240px;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 24px rgba(62, 47, 38, 0.12);
+      background: var(--bg-beige);
+    }
+
+    .capa-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .selo {
+      display: inline-block;
+      background: var(--bg-beige);
+      color: var(--slate-blue);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .livro-card h2 {
+      font-size: 1.85rem;
+      margin-bottom: 8px;
+    }
+
+    .citacao {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.24rem;
+      color: var(--slate-blue);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .livro-card p {
+      font-size: 0.94rem;
+      color: var(--coffee-soft);
+      margin-bottom: 14px;
+    }
+
+    .btn-grupo {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .btn-primario { background: var(--coffee); color: #FAF7F2; }
+    .btn-secundario { background: var(--bg-beige); color: var(--coffee); border: 1px solid var(--border); }
+    .btn-whatsapp { background: #2B5B45; color: #FFFFFF; }
+
+    /* Seção 2ª Edições */
+    .edicao-box {
+      background: var(--surface);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 26px 22px;
+      box-shadow: 0 10px 24px rgba(62, 47, 38, 0.06);
+    }
+
+    .edicao-box h2 {
+      font-size: clamp(1.75rem, 5vw, 2.2rem);
+      margin-bottom: 14px;
+    }
+
+    .edicao-box p {
+      font-size: 0.96rem;
+      color: var(--coffee);
+      margin-bottom: 12px;
+    }
+
+    .edicao-destaque {
+      background: var(--bg-beige);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 18px 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--coffee);
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 30px 0 42px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--coffee-soft);
+    }
+
+    @media (min-width: 600px) {
+      .livro-grid { grid-template-columns: 220px 1fr; }
+      .btn-grupo { flex-direction: row; }
+      .btn-grupo .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar" aria-label="Navegação principal">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">Lia Noa</a>
+      <div class="nav-links">
+        <a href="index.html">Início</a>
+        <a href="portfolio.html">Portfólio Cultural</a>
+        <a href="livros.html" class="ativo">Livros</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="tag">Catálogo Autoral · Obras Publicadas</span>
+      <h1>Livros de Lia Noa</h1>
+      <p class="subtitulo">Histórias que acolhem o presente e ajudam a transformar o futuro.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="catalogo">
+      <div class="container">
+
+        <!-- Livro 1 -->
+        <article class="livro-card">
+          <div class="livro-grid">
+            <div class="capa-wrap">
+              <img src="capa-me-perdi.png" alt="Capa do livro Me Perdi nos Personagens de Lia Noa" />
+            </div>
+            <div>
+              <span class="selo">1ª Edição disponível · 2ª Edição em preparação</span>
+              <h2>Me Perdi nos Personagens</h2>
+              <p class="citacao">"O que você aceitou só para conseguir caber?"</p>
+              <p>Um relato honesto e envolvente sobre identidade, pertencimento e a coragem de deixar de tentar caber em versões que não são suas.</p>
+              <div class="btn-grupo">
+                <a href="https://me-perdi-nos-personagens.github.io/" target="_blank" rel="noopener" class="btn btn-primario">Comprar 1ª edição (Direto, UICLAP e Amazon)</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Livro 2 -->
+        <article class="livro-card">
+          <div class="livro-grid">
+            <div class="capa-wrap">
+              <img src="capa-silencio.png" alt="Capa do livro A Menina Que Conversava com o Silêncio de Lia Noa" />
+            </div>
+            <div>
+              <span class="selo">1ª Edição disponível · 2ª Edição em preparação</span>
+              <h2>A Menina Que Conversava com o Silêncio</h2>
+              <p class="citacao">"Aprendendo a sobreviver sem um mapa."</p>
+              <p>Integrante da coleção <em>Entre Silêncios e Personagens</em>, uma obra poética sobre infância, escuta sensível e a construção da própria voz.</p>
+              <div class="btn-grupo">
+                <a href="https://loja.uiclap.com/titulo/ua168364" target="_blank" rel="noopener" class="btn btn-primario">Livro físico (UICLAP)</a>
+                <a href="https://www.amazon.com.br/dp/B0GSXBDYBP" target="_blank" rel="noopener" class="btn btn-secundario">E-book (Amazon)</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Livro 3 -->
+        <article class="livro-card" style="margin-bottom: 0;">
+          <div class="livro-grid">
+            <div class="capa-wrap">
+              <img src="capa-antologia.png" alt="Capa da Antologia Alvorecer: Pétalas e Lâminas 2" />
+            </div>
+            <div>
+              <span class="selo">Coautoria · Exemplares físicos</span>
+              <h2>Antologia Alvorecer: Pétalas e Lâminas 2</h2>
+              <p>Participação como poeta coautora nesta coletânea que reúne vozes potentes da escrita contemporânea, com lançamento em sarau literário em Itabuna e apresentação na UESC.</p>
+              <div class="btn-grupo">
+                <a href="https://wa.me/5573988146128?text=Ol%C3%A1%20Lia!%20Gostaria%20de%20verificar%20a%20disponibilidade%20da%20Antologia%20Alvorecer%3A%20P%C3%A9talas%20e%20L%C3%A2minas%202." target="_blank" rel="noopener" class="btn btn-whatsapp">Verificar disponibilidade no WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="segundas-edicoes" style="border-bottom: none;">
+      <div class="container">
+        <div class="edicao-box">
+          <span class="tag">Em preparação · Um novo capítulo</span>
+          <h2>As 2ªs Edições estão nascendo</h2>
+
+          <p>A primeira edição nasceu da necessidade de contar uma história. A segunda nasce do desejo de levar essa história ainda mais longe.</p>
+          <p>Tudo começou no formato digital. Com o incentivo dos leitores, fui em busca de conhecimento, aprendi sobre o processo editorial, fiz a diagramação, desenvolvi a capa e dei vida às primeiras páginas impressas com as minhas próprias mãos.</p>
+          <p>Nas feiras literárias, conheci leitores e descobri que a minha história também encontrava espaço na história de outras pessoas. Agora, tanto <strong>Me Perdi nos Personagens</strong> quanto <strong>A Menina Que Conversava com o Silêncio</strong> estão em preparação para suas novas edições — com acompanhamento editorial especializado para amadurecer cada página, preservando a essência da minha escrita.</p>
+
+          <div class="edicao-destaque">
+            "A primeira edição nasceu das minhas mãos. A segunda pode nascer de muitas."
+          </div>
+
+          <p style="color: var(--coffee-soft);">Quer ser avisado(a) em primeira mão quando as 2ªs edições ficarem prontas?</p>
+          <a href="https://wa.me/5573988146128?text=Ol%C3%A1%20Lia!%20Quero%20entrar%20na%20lista%20priorit%C3%A1ria%20para%20as%202%C2%AAs%20edi%C3%A7%C3%B5es!" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width: 100%;">
+            Entrar na lista prioritária pelo WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Lia Noa · Escritora · Palestrante · Agente Cultural · Itabuna – BA</p>
+      <p style="margin-top: 4px;">© 2026 Lia Noa</p>
+    </div>
+  </footer>
+
+</body>
+</html>
