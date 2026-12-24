@@ -41,7 +41,7 @@
 
     .container {
       width: 100%;
-      max-width: 980px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -99,23 +99,33 @@
     .hero-quote {
       background-color: var(--bg-cream);
       border-bottom: 1px solid var(--border);
-      padding: 28px 0 32px;
+      padding: 32px 0 36px;
       text-align: center;
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 10px;
     }
 
     .hero-quote p {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 1.45rem;
-      color: var(--coffee-soft);
-      max-width: 620px;
+      font-size: 1.55rem;
+      color: var(--coffee);
+      max-width: 640px;
       margin: 0 auto;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     /* Seção de Livros */
     .books-section {
-      padding: 40px 0 32px;
+      padding: 44px 0 32px;
     }
 
     .books-grid {
@@ -127,26 +137,34 @@
     .book-card {
       background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px 22px;
+      border-radius: 20px;
+      padding: 28px 24px 26px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      box-shadow: 0 6px 24px rgba(62, 47, 38, 0.04);
+      box-shadow: 0 8px 28px rgba(62, 47, 38, 0.05);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(62, 47, 38, 0.09);
     }
 
     .book-cover-wrap {
       display: flex;
       justify-content: center;
-      margin-bottom: 6px;
+      padding: 6px 0 12px;
     }
 
     .book-cover {
       width: 100%;
-      max-width: 240px;
-      height: auto;
+      max-width: 245px;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
       border-radius: 10px;
-      box-shadow: 0 10px 26px rgba(62, 47, 38, 0.14);
+      border: 1px solid rgba(182, 146, 78, 0.28);
+      box-shadow: 0 14px 30px rgba(62, 47, 38, 0.16);
       display: block;
     }
 
@@ -155,37 +173,60 @@
       align-self: flex-start;
       background-color: var(--bg-beige);
       color: var(--coffee-soft);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       padding: 6px 14px;
       border-radius: 999px;
+      letter-spacing: 0.01em;
     }
 
     .book-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 600;
-      line-height: 1.15;
+      line-height: 1.14;
       color: var(--coffee);
     }
 
     .book-tagline {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 1.15rem;
-      color: var(--coffee-soft);
+      font-size: 1.16rem;
+      line-height: 1.38;
+      color: var(--coffee);
+    }
+
+    .accent-rule {
+      width: 44px;
+      height: 2px;
+      background-color: var(--gold);
+      border-radius: 99px;
+      margin: 2px 0;
     }
 
     .book-desc {
-      font-size: 0.97rem;
+      font-size: 0.94rem;
       color: var(--coffee-soft);
+      line-height: 1.65;
+    }
+
+    .book-desc strong {
+      color: var(--coffee);
+      font-weight: 600;
     }
 
     .btn-group {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 6px;
+      margin-top: 8px;
+    }
+
+    .btn-note {
+      font-size: 0.78rem;
+      color: var(--coffee-soft);
+      text-align: center;
+      margin-top: -2px;
     }
 
     .btn {
@@ -193,9 +234,13 @@
       text-align: center;
       padding: 14px 20px;
       border-radius: 10px;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       font-weight: 600;
       transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.93;
     }
 
     .btn:active {
@@ -220,14 +265,14 @@
 
     /* Seção 2ªs Edições */
     .new-chapter {
-      padding: 16px 0 56px;
+      padding: 16px 0 60px;
     }
 
     .chapter-box {
       background-color: var(--bg-beige);
       border: 1px solid var(--border);
       border-left: 4px solid var(--gold);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 32px 24px;
     }
 
@@ -251,7 +296,7 @@
     }
 
     .chapter-box p {
-      font-size: 0.98rem;
+      font-size: 0.97rem;
       color: var(--coffee-soft);
       margin-bottom: 14px;
     }
@@ -273,22 +318,23 @@
       margin-top: 6px;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 820px) {
       .books-grid {
         grid-template-columns: repeat(3, 1fr);
         align-items: stretch;
       }
 
       .book-card {
-        padding: 26px 22px;
+        padding: 26px 22px 24px;
       }
 
       .btn-group {
         margin-top: auto;
+        padding-top: 8px;
       }
 
       .chapter-box {
-        padding: 40px 36px;
+        padding: 40px 38px;
       }
     }
   </style>
@@ -308,6 +354,7 @@
 
   <section class="hero-quote">
     <div class="container">
+      <span class="hero-label">Obras de Lia Noa</span>
       <p>Histórias que acolhem o presente e ajudam a transformar o futuro.</p>
     </div>
   </section>
@@ -320,31 +367,44 @@
           <!-- Livro 1 -->
           <article class="book-card">
             <div class="book-cover-wrap">
-              <img src="1796965171209.png" alt="Capa do livro Me Perdi nos Personagens de Lia Noa" class="book-cover" />
+              <img
+                src="capa-me-perdi-nos-personagens.jpg"
+                alt="Capa do livro Me Perdi nos Personagens de Lia Noa"
+                class="book-cover"
+                loading="eager"
+              />
             </div>
             <span class="badge">1ª Edição disponível · 2ª Edição em preparação</span>
             <h1 class="book-title">Me Perdi nos Personagens</h1>
-            <p class="book-tagline">"O que você aceitou só para conseguir caber?"</p>
+            <p class="book-tagline">“O relato de uma mulher que tentou caber em versões que não eram suas.”</p>
+            <div class="accent-rule" aria-hidden="true"></div>
             <p class="book-desc">
-              Um relato honesto e envolvente sobre identidade, pertencimento e a coragem de deixar de tentar caber em versões que não são suas.
+              <strong>Quantas versões de você foram necessárias para conseguir pertencer?</strong> Um relato íntimo, lúcido e humano sobre identidade, cansaço emocional e o custo invisível de parecer forte o tempo todo — um espelho para quem passou anos se moldando para não incomodar e decide voltar para si mesma.
             </p>
             <div class="btn-group">
               <a href="https://me-perdi-nos-personagens.github.io/" target="_blank" rel="noopener" class="btn btn-primary">
-                Comprar 1ª edição (Direto, UICLAP e Amazon)
+                Garantir meu exemplar
               </a>
+              <span class="btn-note">Compra direta com dedicatória, UICLAP ou e-book Amazon</span>
             </div>
           </article>
 
           <!-- Livro 2 -->
           <article class="book-card">
             <div class="book-cover-wrap">
-              <img src="1796965177293.png" alt="Capa do livro A Menina Que Conversava com o Silêncio de Lia Noa" class="book-cover" />
+              <img
+                src="capa-a-menina-que-conversava-com-o-silencio.jpg"
+                alt="Capa do livro A Menina Que Conversava com o Silêncio de Lia Noa"
+                class="book-cover"
+                loading="eager"
+              />
             </div>
             <span class="badge">1ª Edição disponível · 2ª Edição em preparação</span>
             <h2 class="book-title">A Menina Que Conversava com o Silêncio</h2>
-            <p class="book-tagline">"Aprendendo a sobreviver sem um mapa."</p>
+            <p class="book-tagline">“Aprendendo a sobreviver sem um mapa.”</p>
+            <div class="accent-rule" aria-hidden="true"></div>
             <p class="book-desc">
-              Integrante da coleção <em>Entre Silêncios e Personagens</em>, uma obra poética sobre infância, escuta sensível e a construção da própria voz.
+              <strong>Crescer sem direção é tentar encontrar o caminho no escuro</strong> — numa fase em que a gente nem sempre sabe pedir ajuda e os adultos ao redor vivem corridos demais para perceber. Um convite direto para olhar a pré-adolescência, a adolescência e a juventude de um jeito mais humano.
             </p>
             <div class="btn-group">
               <a href="https://loja.uiclap.com/titulo/ua168364" target="_blank" rel="noopener" class="btn btn-primary">
@@ -359,13 +419,19 @@
           <!-- Livro 3 -->
           <article class="book-card">
             <div class="book-cover-wrap">
-              <img src="1796965185679.png" alt="Capa da Antologia Alvorecer: Pétalas e Lâminas 2" class="book-cover" />
+              <img
+                src="capa-antologia-alvorecer-petalas-e-laminas-2.jpg"
+                alt="Capa da Antologia Alvorecer: Pétalas e Lâminas 2"
+                class="book-cover"
+                loading="eager"
+              />
             </div>
             <span class="badge">Participação em Coletânea</span>
             <h2 class="book-title">Antologia Alvorecer: Pétalas e Lâminas 2</h2>
             <p class="book-tagline">Coautoria de Lia Noa</p>
+            <div class="accent-rule" aria-hidden="true"></div>
             <p class="book-desc">
-              Obra coletiva que reúne vozes contemporâneas em textos marcados por delicadeza, força e atravessamentos femininos.
+              Obra coletiva organizada por Alcione Soledade, Carmen Camuso e Patrícia dos Anjos, reunindo vozes contemporâneas em textos marcados por delicadeza, força e atravessamentos femininos.
             </p>
             <div class="btn-group">
               <a href="https://wa.me/5573988146128?text=Ol%C3%A1%2C%20Lia!%20Gostaria%20de%20verificar%20a%20disponibilidade%20da%20Antologia%20Alvorecer%3A%20P%C3%A9talas%20e%20L%C3%A2minas%202." target="_blank" rel="noopener" class="btn btn-primary">
