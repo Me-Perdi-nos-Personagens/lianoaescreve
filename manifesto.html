@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manifesto — Humanidade Além do Comportamento | Lia Noa</title>
+  <meta name="description" content="Manifesto do movimento cultural e literário Humanidade Além do Comportamento, idealizado por Lia Noa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #F7F3EC;
+      --bg-beige: #EFE8DC;
+      --surface: #FFFFFF;
+      --coffee: #3E2F26;
+      --coffee-soft: #6B5648;
+      --slate: #465868;
+      --gold: #B6924E;
+      --border: #E2D8C8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--coffee);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: var(--bg-cream);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--coffee);
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--coffee-soft);
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--coffee);
+      border-bottom-color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Conteúdo principal */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    .eyebrow {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--coffee);
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.3rem;
+      color: var(--coffee-soft);
+      font-style: italic;
+      line-height: 1.45;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .manifesto-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px 24px;
+      margin-bottom: 36px;
+      box-shadow: 0 8px 28px rgba(62, 47, 38, 0.05);
+    }
+
+    .manifesto-card p {
+      margin-bottom: 18px;
+      font-size: 0.99rem;
+      color: var(--coffee-soft);
+    }
+
+    .manifesto-card p strong {
+      color: var(--coffee);
+    }
+
+    .manifesto-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote-box {
+      background-color: var(--bg-beige);
+      border-left: 4px solid var(--gold);
+      padding: 20px 22px;
+      margin: 26px 0;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .quote-box p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--coffee);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .quote-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .initiative-box {
+      background-color: var(--bg-beige);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 18px;
+      padding: 30px 24px;
+    }
+
+    .initiative-box h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--coffee);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .initiative-box p {
+      font-size: 0.96rem;
+      color: var(--coffee-soft);
+    }
+
+    .initiative-box p strong {
+      color: var(--coffee);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 13px 22px;
+      border-radius: 10px;
+      display: inline-block;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.93;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background-color: var(--coffee);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--coffee);
+      border: 1px solid var(--border);
+    }
+
+    /* Rodapé */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--coffee-soft);
+    }
+
+    footer p + p {
+      margin-top: 6px;
+    }
+
+    @media (min-width: 820px) {
+      .brand {
+        font-size: 1.7rem;
+      }
+
+      nav {
+        gap: 20px;
+      }
+
+      nav a {
+        font-size: 0.92rem;
+      }
+
+      h1 {
+        font-size: 2.7rem;
+      }
+
+      .manifesto-card {
+        padding: 40px 38px;
+      }
+
+      .initiative-box {
+        padding: 36px 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="index.html" class="brand">Lia Noa</a>
+      <nav aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="portfolio.html">Portfólio Cultural</a>
+        <a href="livros.html">Livros</a>
+        <a href="manifesto.html" class="active">Manifesto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <span class="eyebrow">Movimento Cultural e Literário</span>
+    <h1 id="manifesto">Humanidade Além do Comportamento</h1>
+    <p class="subtitle">
+      Um convite à escuta, à responsabilidade sem desumanização e ao olhar que ultrapassa rótulos.
+    </p>
+
+    <article class="manifesto-card">
+      <p>
+        Nenhuma pessoa cabe inteira em um rótulo, em um diagnóstico, em um erro ou em um momento difícil.
+        Quando olhamos apenas para a superfície de um comportamento, corremos o risco de perder de vista
+        a história, o medo, o silêncio e a humanidade que existem por trás dele.
+      </p>
+
+      <div class="quote-box">
+        <p>“O que eu ainda não sei sobre essa pessoa?”</p>
+        <p>“O que eu ainda não descobri sobre mim?”</p>
+      </div>
+
+      <p>
+        Essas duas perguntas sustentam o eixo ético do movimento <strong>Humanidade Além do Comportamento</strong>.
+        Elas não existem para apagar limites nem para justificar irresponsabilidades: compreensão e
+        consequência caminham juntas. O que propomos é trocar o julgamento rápido pela escuta consciente,
+        a culpa paralisante pela responsabilidade lúcida e o silenciamento pelo pertencimento.
+      </p>
+
+      <p>
+        É um convite para reconhecer os personagens que vestimos para sobreviver, agradecer pelo papel
+        que cumpriram e ter coragem de deixá-los para trás quando começam a nos limitar — sem vitimização,
+        mas também sem crueldade consigo mesmo ou com o outro.
+      </p>
+    </article>
+
+    <section id="sobre-iniciativa" class="initiative-box">
+      <h2>Sobre a Iniciativa</h2>
+      <p>
+        Idealizado por <strong>Mirian Batista de Jesus (Lia Noa)</strong> — escritora independente,
+        poeta, palestrante e agente cultural radicada em Itabuna, Bahia —, o movimento articula
+        literatura, escuta ativa e educação emocional por meio das obras <em>Me Perdi nos Personagens</em>
+        e <em>A Menina Que Conversava Com o Silêncio</em>, além de oficinas, rodas de conversa e
+        contação de histórias.
+      </p>
+
+      <div class="actions">
+        <a href="livros.html" class="btn btn-primary">Conhecer os livros</a>
+        <a href="https://instagram.com/lianoaescreve" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Acompanhar @lianoaescreve</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Lia Noa</strong> · Humanidade Além do Comportamento</p>
+      <p>Itabuna – Bahia · <a href="mailto:lianoaescreve@gmail.com">lianoaescreve@gmail.com</a> · <a href="https://instagram.com/lianoaescreve" target="_blank" rel="noopener noreferrer">@lianoaescreve</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
